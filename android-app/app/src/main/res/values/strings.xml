@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SecureTap</string>
+    <string name="backend_url">http://10.0.2.2:8000/</string>
+    
+    <!-- Welcome Screen -->
+    <string name="welcome_title">Welcome to SecureTap</string>
+    <string name="welcome_subtitle">Link should be secure before tapping</string>
+    <string name="tagline">Advanced SMS Security Protection</string>
+    <string name="get_started">Initialize Protection</string>
+    
+    <!-- Status Messages -->
+    <string name="protection_active">🛡️ Protection Active</string>
+    <string name="protection_disabled">⚠️ Protection Disabled</string>
+    <string name="monitoring_sms">🔍 Monitoring SMS messages for suspicious URLs</string>
+    <string name="grant_permissions">🔐 Grant permissions to enable SMS protection</string>
+    
+    <!-- Main Menu Options -->
+    <string name="real_time_monitoring">Real-Time Monitoring</string>
+    <string name="threat_analysis">Threat Analysis</string>
+    <string name="security_settings">Security Settings</string>
+    <string name="protection_logs">Protection Logs</string>
+    <string name="app_info">App Information</string>
+    
+    <!-- Permissions -->
+    <string name="sms_permission_required">🔒 SMS permissions are required to monitor messages for suspicious URLs</string>
+    <string name="notification_permission_required">🔔 Notification permission is needed to alert you about threats</string>
+    
+    <!-- Threat Levels -->
+    <string name="safe_url">Safe</string>
+    <string name="suspicious_url">Suspicious</string>
+    <string name="phishing_url">Phishing</string>
+    <string name="unknown_threat">Unknown</string>
+    
+    <!-- Notifications -->
+    <string name="threat_detected_title">Security Threat Detected</string>
+    <string name="phishing_detected_message">Phishing URL detected in SMS. Do not click!</string>
+    <string name="suspicious_detected_message">Suspicious URL detected. Exercise caution.</string>
+    
+    <!-- Actions -->
+    <string name="report_false_positive">Not a threat</string>
+    <string name="confirm_threat">This is a threat</string>
+    <string name="view_details">View Details</string>
+    <string name="dismiss">Dismiss</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="enable_notifications">Enable Notifications</string>
+    <string name="backend_settings">Backend Settings</string>
+    <string name="about">About</string>
+</resources>

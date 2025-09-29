@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  ml-backend:
+    build:
+      context: ../ml-backend
+      dockerfile: Containerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - LOG_LEVEL=INFO
+      - MODEL_RETRAIN_INTERVAL=24
+    volumes:
+      - ml-models:/app/models/trained
+      - ml-feedback:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  # Optional: Add a reverse proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - ml-backend
+    restart: unless-stopped
+
+volumes:
+  ml-models:
+  ml-feedback:

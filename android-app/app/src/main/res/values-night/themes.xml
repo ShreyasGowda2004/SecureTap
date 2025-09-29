@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for dark theme - SecureTap Cyber Security -->
+    <style name="Theme.SecureTap" parent="Theme.Material3.DayNight">
+        <!-- Cyber Security Primary Colors -->
+        <item name="colorPrimary">@color/cyber_primary</item>
+        <item name="colorPrimaryVariant">@color/cyber_primary_variant</item>
+        <item name="colorOnPrimary">@color/cyber_text_primary</item>
+        
+        <!-- Cyber Security Secondary Colors -->
+        <item name="colorSecondary">@color/cyber_accent</item>
+        <item name="colorSecondaryVariant">@color/cyber_accent_variant</item>
+        <item name="colorOnSecondary">@color/cyber_text_primary</item>
+        
+        <!-- Cyber Background Colors -->
+        <item name="android:windowBackground">@color/cyber_bg_primary</item>
+        <item name="colorSurface">@color/cyber_bg_secondary</item>
+        <item name="colorOnSurface">@color/cyber_text_primary</item>
+        
+        <!-- Status and Navigation Colors -->
+        <item name="android:statusBarColor">@color/cyber_bg_primary</item>
+        <item name="android:navigationBarColor">@color/cyber_bg_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        
+        <!-- Error Colors -->
+        <item name="colorError">@color/cyber_error</item>
+        <item name="colorOnError">@color/cyber_text_primary</item>
+    </style>
+</resources>
