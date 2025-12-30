@@ -9,31 +9,29 @@
     android:fillViewport="true"
     tools:context=".MainActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:padding="16dp">
 
         <!-- Welcome Header -->
         <LinearLayout
             android:id="@+id/welcomeHeader"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:layout_marginBottom="32dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:layout_marginBottom="24dp">
 
             <!-- App Icon -->
             <ImageView
                 android:id="@+id/appIcon"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
-                android:layout_marginBottom="16dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginBottom="12dp"
                 android:src="@drawable/ic_security_shield"
-                android:tint="@color/cyber_primary"
+                app:tint="@color/cyber_primary"
                 android:contentDescription="SecureTap Security Shield" />
 
             <!-- Welcome Title -->
@@ -42,8 +40,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/welcome_title"
-                style="@style/CyberWelcomeTitle"
-                android:layout_marginBottom="8dp" />
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/cyber_text_primary"
+                android:layout_marginBottom="6dp" />
 
             <!-- Welcome Subtitle -->
             <TextView
@@ -51,32 +51,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/welcome_subtitle"
-                style="@style/CyberWelcomeSubtitle"
-                android:layout_marginBottom="4dp" />
-
-            <!-- Tagline -->
-            <TextView
-                android:id="@+id/tagline"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/tagline"
-                android:textSize="12sp"
-                android:textColor="@color/cyber_text_tertiary"
-                android:fontFamily="monospace"
-                android:letterSpacing="0.05" />
+                android:textSize="14sp"
+                android:textColor="@color/cyber_text_secondary" />
 
         </LinearLayout>
 
         <!-- Status Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/statusCard"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            style="@style/CyberCard"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/welcomeHeader">
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -87,11 +77,11 @@
 
                 <ImageView
                     android:id="@+id/statusIcon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:src="@drawable/ic_shield_check"
-                    android:tint="@color/cyber_success"
-                    android:layout_marginEnd="12dp" />
+                    app:tint="@color/cyber_success"
+                    android:layout_marginEnd="16dp" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -104,14 +94,16 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/protection_active"
-                        style="@style/CyberStatusText" />
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/cyber_success" />
 
                     <TextView
                         android:id="@+id/statusDescription"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/monitoring_sms"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         android:textColor="@color/cyber_text_secondary"
                         android:layout_marginTop="2dp" />
 
@@ -120,8 +112,8 @@
                 <!-- Status Indicator -->
                 <View
                     android:id="@+id/statusIndicator"
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
                     android:background="@drawable/status_indicator_bg"
                     android:backgroundTint="@color/cyber_success" />
 
@@ -129,26 +121,184 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Statistics Dashboard -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/cyber_primary"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📊 Protection Statistics"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/cyber_text_primary"
+                    android:layout_marginBottom="16dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- SMS Scanned -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/statSmsScanned"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/cyber_primary"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SMS Scanned"
+                            android:textSize="11sp"
+                            android:textColor="@color/cyber_text_secondary"/>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/cyber_border"/>
+
+                    <!-- Threats Blocked -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/statThreatsBlocked"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/cyber_phishing"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Threats"
+                            android:textSize="11sp"
+                            android:textColor="@color/cyber_text_secondary"/>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/cyber_border"/>
+
+                    <!-- URLs Analyzed -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/statUrlsAnalyzed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/cyber_info"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="URLs"
+                            android:textSize="11sp"
+                            android:textColor="@color/cyber_text_secondary"/>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/cyber_border"/>
+
+                    <!-- Safe URLs -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/statSafeUrls"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/cyber_safe"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Safe"
+                            android:textSize="11sp"
+                            android:textColor="@color/cyber_text_secondary"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Menu Options Grid -->
         <GridLayout
             android:id="@+id/menuGrid"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:columnCount="2"
-            android:rowCount="3"
-            android:layout_marginBottom="24dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/statusCard">
+            android:rowCount="2"
+            android:layout_marginBottom="20dp">
 
             <!-- Real-Time Monitoring -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/monitoringCard"
                 android:layout_width="0dp"
-                android:layout_height="120dp"
+                android:layout_height="100dp"
                 android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                style="@style/CyberCard"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/cyber_border"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/cyber_bg_card"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -157,20 +307,20 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
                     <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/ic_monitor"
-                        android:tint="@color/cyber_primary"
+                        app:tint="@color/cyber_scanning"
                         android:layout_marginBottom="8dp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/real_time_monitoring"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textColor="@color/cyber_text_primary"
                         android:textStyle="bold"
                         android:gravity="center" />
@@ -183,10 +333,14 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/analysisCard"
                 android:layout_width="0dp"
-                android:layout_height="120dp"
+                android:layout_height="100dp"
                 android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                style="@style/CyberCard"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/cyber_border"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/cyber_bg_card"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -195,20 +349,20 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
                     <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/ic_analytics"
-                        android:tint="@color/cyber_warning"
+                        app:tint="@color/cyber_warning"
                         android:layout_marginBottom="8dp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/threat_analysis"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textColor="@color/cyber_text_primary"
                         android:textStyle="bold"
                         android:gravity="center" />
@@ -221,10 +375,14 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/settingsCard"
                 android:layout_width="0dp"
-                android:layout_height="120dp"
+                android:layout_height="100dp"
                 android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                style="@style/CyberCard"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/cyber_border"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/cyber_bg_card"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -233,20 +391,20 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
                     <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/ic_settings_security"
-                        android:tint="@color/cyber_primary"
+                        app:tint="@color/cyber_primary"
                         android:layout_marginBottom="8dp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/security_settings"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textColor="@color/cyber_text_primary"
                         android:textStyle="bold"
                         android:gravity="center" />
@@ -259,10 +417,14 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/logsCard"
                 android:layout_width="0dp"
-                android:layout_height="120dp"
+                android:layout_height="100dp"
                 android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                style="@style/CyberCard"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/cyber_border"
+                app:strokeWidth="1dp"
+                app:cardBackgroundColor="@color/cyber_bg_card"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -271,20 +433,20 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
                     <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/ic_log"
-                        android:tint="@color/cyber_success"
+                        app:tint="@color/cyber_safe"
                         android:layout_marginBottom="8dp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/protection_logs"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textColor="@color/cyber_text_primary"
                         android:textStyle="bold"
                         android:gravity="center" />
@@ -298,30 +460,33 @@
         <!-- Initialize Protection Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/initializeButton"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="@string/get_started"
-            style="@style/CyberButton"
-            android:layout_marginBottom="24dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/menuGrid"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/cyber_primary"
+            android:textColor="@color/cyber_bg_primary"
+            android:layout_marginBottom="16dp"
             app:icon="@drawable/ic_shield_check"
             app:iconGravity="textStart"
-            app:iconPadding="8dp" />
+            app:iconPadding="8dp"
+            app:iconTint="@color/cyber_bg_primary"/>
 
         <!-- URL Test Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/urlTestCard"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/CyberCard"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card"
             android:clickable="true"
             android:focusable="true"
-            android:layout_marginTop="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/initializeButton">
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -334,22 +499,69 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_link"
-                    android:tint="@color/primary_cyan"
+                    app:tint="@color/cyber_info"
                     android:layout_marginEnd="12dp" />
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🔗 Test URL Interception"
+                    android:text="🔍 Scan URL Manually"
                     android:textSize="14sp"
                     android:textColor="@color/cyber_text_primary" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🧪"
-                    android:textSize="16sp"
+                    android:text="→"
+                    android:textSize="18sp"
+                    android:textColor="@color/cyber_text_secondary" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- URL History Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/urlHistoryCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/cyber_primary"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_log"
+                    app:tint="@color/cyber_primary"
+                    android:layout_marginEnd="12dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="📊 URL Scan History"
+                    android:textSize="14sp"
+                    android:textColor="@color/cyber_text_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="→"
+                    android:textSize="18sp"
                     android:textColor="@color/cyber_text_secondary" />
 
             </LinearLayout>
@@ -359,15 +571,16 @@
         <!-- App Info Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/infoCard"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/CyberCard"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card"
             android:clickable="true"
             android:focusable="true"
-            android:layout_marginTop="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/urlTestCard">
+            android:layout_marginBottom="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -380,7 +593,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_info"
-                    android:tint="@color/cyber_text_secondary"
+                    app:tint="@color/cyber_text_secondary"
                     android:layout_marginEnd="12dp" />
 
                 <TextView
@@ -394,15 +607,26 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="v1.0"
+                    android:text="v2.0"
                     android:textSize="12sp"
-                    android:textColor="@color/cyber_text_secondary"
+                    android:textColor="@color/cyber_primary"
+                    android:textStyle="bold"
                     android:fontFamily="monospace" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔒 100% Offline • Your data never leaves your device"
+            android:textSize="11sp"
+            android:textColor="@color/cyber_text_tertiary"
+            android:gravity="center"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
 
 </ScrollView>

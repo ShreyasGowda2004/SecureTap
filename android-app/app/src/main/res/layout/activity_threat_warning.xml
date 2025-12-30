@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/background_dark"
-    android:padding="16dp">
+    android:background="@color/cyber_bg_primary">
 
-    <!-- Threat Alert Card -->
-    <androidx.cardview.widget.CardView
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="8dp"
-        android:backgroundTint="@color/card_background">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,151 +16,354 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Warning Icon and Title -->
-            <TextView
-                android:id="@+id/titleText"
+            <!-- Header Card with Status -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/headerCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🚨 DANGER: Malicious Link Detected!"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/danger_red"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="8dp"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/cyber_border"
+                app:cardBackgroundColor="@color/cyber_bg_card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp"
+                    android:gravity="center">
+
+                    <!-- Status Icon -->
+                    <ImageView
+                        android:id="@+id/statusIcon"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:src="@drawable/ic_security_shield"
+                        app:tint="@color/cyber_primary"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Title -->
+                    <TextView
+                        android:id="@+id/titleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Analyzing URL..."
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/cyber_text_primary"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Subtitle -->
+                    <TextView
+                        android:id="@+id/subtitleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SecureTap AI is analyzing this link"
+                        android:textSize="14sp"
+                        android:textColor="@color/cyber_text_secondary"
+                        android:gravity="center" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- URL Info Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/cyber_border"
+                app:cardBackgroundColor="@color/cyber_bg_card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔗 URL Details"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/cyber_primary"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- URL Text -->
+                    <TextView
+                        android:id="@+id/urlText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="https://example.com"
+                        android:textSize="13sp"
+                        android:textColor="@color/cyber_text_primary"
+                        android:fontFamily="monospace"
+                        android:background="@color/cyber_bg_tertiary"
+                        android:padding="12dp"
+                        android:layout_marginBottom="8dp"
+                        android:maxLines="3"
+                        android:ellipsize="end" />
+
+                    <!-- Domain -->
+                    <TextView
+                        android:id="@+id/domainText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Domain: example.com"
+                        android:textSize="12sp"
+                        android:textColor="@color/cyber_text_secondary" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Analysis Results Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/cyber_border"
+                app:cardBackgroundColor="@color/cyber_bg_card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔍 Analysis Results"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/cyber_primary"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Threat Level Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Threat Level:"
+                            android:textSize="14sp"
+                            android:textColor="@color/cyber_text_secondary" />
+
+                        <TextView
+                            android:id="@+id/threatLevelText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ANALYZING..."
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/cyber_primary"
+                            android:background="@color/cyber_bg_tertiary"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="6dp" />
+
+                    </LinearLayout>
+
+                    <!-- Confidence Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="8dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="AI Confidence:"
+                                android:textSize="14sp"
+                                android:textColor="@color/cyber_text_secondary" />
+
+                            <TextView
+                                android:id="@+id/confidenceText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0%"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/cyber_primary" />
+
+                        </LinearLayout>
+
+                        <!-- Confidence Progress Bar -->
+                        <ProgressBar
+                            android:id="@+id/confidenceBar"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="@color/cyber_primary"
+                            android:progressBackgroundTint="@color/cyber_bg_tertiary" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Risk Factors Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/cyber_border"
+                app:cardBackgroundColor="@color/cyber_bg_card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚠️ Risk Factors"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/cyber_warning"
+                        android:layout_marginBottom="12dp" />
+
+                    <LinearLayout
+                        android:id="@+id/riskFactorsLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="• Analyzing..."
+                            android:textSize="14sp"
+                            android:textColor="@color/cyber_text_secondary" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp">
+
+                <!-- Primary Action - Block -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/blockButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="🛡️ Block and Stay Safe"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/cyber_safe"
+                    app:cornerRadius="12dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Secondary Action - Proceed -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/proceedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="⚠️ Proceed Anyway"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/cyber_danger"
+                    app:cornerRadius="12dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Report Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/reportButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="📝 Report this URL"
+                    android:textSize="14sp"
+                    android:textColor="@color/cyber_text_secondary"
+                    app:strokeColor="@color/cyber_border"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+
+            <!-- Security Notice -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔒 SecureTap uses on-device AI to analyze URLs for your privacy. No data is sent to servers."
+                android:textSize="11sp"
+                android:textColor="@color/cyber_text_tertiary"
                 android:gravity="center"
-                android:layout_marginBottom="16dp" />
-
-            <!-- URL Information -->
-            <TextView
-                android:id="@+id/urlText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="URL: https://example.com"
-                android:textSize="14sp"
-                android:textColor="@color/text_primary"
-                android:fontFamily="monospace"
-                android:background="@color/code_background"
-                android:padding="8dp"
-                android:layout_marginBottom="8dp" />
-
-            <!-- Source Information -->
-            <TextView
-                android:id="@+id/sourceText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Source: SMS Message"
-                android:textSize="14sp"
-                android:textColor="@color/text_secondary"
-                android:layout_marginBottom="12dp" />
-
-            <!-- Risk Level -->
-            <TextView
-                android:id="@+id/riskLevelText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Risk Level: HIGH RISK"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/warning_orange"
-                android:layout_marginBottom="8dp" />
-
-            <!-- Confidence Score -->
-            <TextView
-                android:id="@+id/confidenceText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Confidence: 85.2%"
-                android:textSize="14sp"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="12dp" />
+                android:padding="8dp" />
 
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
+    </ScrollView>
 
-    <!-- Risk Factors Card -->
-    <androidx.cardview.widget.CardView
+    <!-- Loading Overlay -->
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
-        android:backgroundTint="@color/card_background">
+        android:layout_height="match_parent"
+        android:background="#CC0A0E14"
+        android:visibility="gone">
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="16dp">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp">
+
+            <ProgressBar
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:indeterminateTint="@color/cyber_primary"
+                android:layout_marginBottom="16dp" />
 
             <TextView
-                android:id="@+id/riskFactorsText"
-                android:layout_width="match_parent"
+                android:id="@+id/loadingText"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Risk Factors:\n• Suspicious URL patterns\n• Potential phishing indicators\n• Unverified security certificate"
-                android:textSize="14sp"
-                android:textColor="@color/text_primary"
-                android:lineSpacingMultiplier="1.2" />
+                android:text="🔍 Analyzing URL with AI..."
+                android:textSize="16sp"
+                android:textColor="@color/cyber_text_primary"
+                android:textStyle="bold" />
 
-        </ScrollView>
-    </androidx.cardview.widget.CardView>
+        </LinearLayout>
 
-    <!-- Action Buttons -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="3"
-        android:layout_marginTop="8dp">
+    </FrameLayout>
 
-        <!-- Block Button (Primary) -->
-        <Button
-            android:id="@+id/blockButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:text="🛡️ BLOCK"
-            android:textColor="@android:color/white"
-            android:textStyle="bold"
-            android:background="@color/success_green"
-            android:elevation="4dp" />
-
-        <!-- Proceed Button (Dangerous) -->
-        <Button
-            android:id="@+id/proceedButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:text="⚠️ PROCEED"
-            android:textColor="@android:color/white"
-            android:textStyle="bold"
-            android:background="@color/danger_red"
-            android:elevation="4dp" />
-
-        <!-- Report Button -->
-        <Button
-            android:id="@+id/reportButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="📝 REPORT"
-            android:textColor="@color/text_primary"
-            android:background="@color/button_secondary"
-            android:elevation="2dp" />
-
-    </LinearLayout>
-
-    <!-- Security Notice -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="🔒 SecureTap is protecting you from potentially harmful content. This warning is based on machine learning analysis of URL patterns and content."
-        android:textSize="12sp"
-        android:textColor="@color/text_secondary"
-        android:textStyle="italic"
-        android:gravity="center"
-        android:layout_marginTop="16dp"
-        android:padding="8dp" />
-
-</LinearLayout>
+</FrameLayout>

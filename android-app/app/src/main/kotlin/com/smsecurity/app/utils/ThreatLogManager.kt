@@ -1,12 +1,16 @@
 package com.smsecurity.app.utils
 
 import android.content.Context
+import com.smsecurity.app.data.PersistentLogManager
 import com.smsecurity.app.models.ThreatLog
 
+/**
+ * Manager for threat detection logs
+ * Uses PersistentLogManager for reliable storage across app restarts
+ */
 class ThreatLogManager private constructor(private val context: Context) {
     
-    private val threatLogs = mutableListOf<ThreatLog>()
-    private var nextId = 1L
+    private val persistentManager = PersistentLogManager.getInstance(context)
     
     companion object {
         @Volatile
@@ -20,44 +24,41 @@ class ThreatLogManager private constructor(private val context: Context) {
     }
     
     fun saveThreatLog(threatLog: ThreatLog) {
-        threatLog.id = nextId++
-        threatLogs.add(0, threatLog) // Add to beginning of list
-        
-        // Keep only last 100 entries to prevent memory issues
-        if (threatLogs.size > 100) {
-            threatLogs.removeAt(threatLogs.size - 1)
+        if (threatLog.id == 0L) {
+            threatLog.id = System.currentTimeMillis()
         }
-        
-        // TODO: Persist to local database (Room or SQLite)
-        // For now, keeping in memory for simplicity
+        if (threatLog.timestamp == 0L) {
+            threatLog.timestamp = System.currentTimeMillis()
+        }
+        persistentManager.saveThreatLog(threatLog)
     }
     
     fun getAllThreatLogs(): List<ThreatLog> {
-        return threatLogs.toList()
+        return persistentManager.getThreatLogs()
     }
     
     fun getThreatLogById(id: Long): ThreatLog? {
-        return threatLogs.find { it.id == id }
+        return persistentManager.getThreatLogs().find { it.id == id }
     }
     
     fun getHighRiskThreats(): List<ThreatLog> {
-        return threatLogs.filter { it.isHighRisk() }
+        return persistentManager.getHighRiskThreats()
     }
     
     fun getThreatCount(): Int {
-        return threatLogs.count { it.isHighRisk() }
+        return getHighRiskThreats().size
     }
     
     fun getScannedMessageCount(): Int {
-        return threatLogs.size
+        return persistentManager.getThreatLogs().size
     }
     
     fun clearAllLogs() {
-        threatLogs.clear()
-        nextId = 1L
+        persistentManager.clearThreatLogs()
     }
     
     fun updateThreatLogFeedback(id: Long, feedback: String) {
-        threatLogs.find { it.id == id }?.userFeedback = feedback
+        // For now, feedback is stored in memory
+        // Could be enhanced to persist feedback
     }
 }

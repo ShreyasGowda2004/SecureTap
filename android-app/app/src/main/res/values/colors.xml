@@ -1,48 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Cyber Security Theme Colors -->
+    <!-- SecureTap v2.0 - Modern Cyber Security Theme -->
     
-    <!-- Primary Colors - Cyber Blue/Green -->
-    <color name="cyber_primary">#00FFF0</color>         <!-- Bright Cyan -->
-    <color name="cyber_primary_dark">#00CCC7</color>    <!-- Dark Cyan -->
-    <color name="cyber_primary_light">#66FFFC</color>   <!-- Light Cyan -->
-    <color name="cyber_primary_variant">#00B8B3</color> <!-- Primary Variant -->
+    <!-- Primary Brand Colors - Teal/Cyan Gradient -->
+    <color name="cyber_primary">#00D4AA</color>         <!-- Main Teal -->
+    <color name="cyber_primary_dark">#00A88A</color>    <!-- Dark Teal -->
+    <color name="cyber_primary_light">#33DDBB</color>   <!-- Light Teal -->
+    <color name="cyber_primary_variant">#00FFD4</color> <!-- Bright Accent -->
     
     <!-- Accent Colors -->
-    <color name="cyber_accent">#FF3D00</color>          <!-- Danger Red -->
-    <color name="cyber_accent_variant">#E63900</color>  <!-- Accent Variant -->
-    <color name="cyber_warning">#FFB300</color>         <!-- Warning Amber -->
-    <color name="cyber_success">#00E676</color>         <!-- Success Green -->
-    <color name="cyber_error">#CF6679</color>           <!-- Error Color -->
-    <color name="cyber_danger">#FF3D00</color>          <!-- Danger Red -->
+    <color name="cyber_accent">#FF4757</color>          <!-- Danger Red -->
+    <color name="cyber_accent_variant">#FF6B81</color>  <!-- Light Red -->
+    <color name="cyber_warning">#FFA502</color>         <!-- Warning Orange -->
+    <color name="cyber_success">#2ED573</color>         <!-- Success Green -->
+    <color name="cyber_error">#FF4757</color>           <!-- Error Red -->
+    <color name="cyber_danger">#FF4757</color>          <!-- Danger Red -->
+    <color name="cyber_info">#3498DB</color>            <!-- Info Blue -->
     
-    <!-- Background Colors - Dark Theme -->
-    <color name="cyber_bg_primary">#0D1117</color>      <!-- Deep Dark -->
-    <color name="cyber_bg_secondary">#161B22</color>    <!-- Dark Gray -->
-    <color name="cyber_bg_tertiary">#21262D</color>     <!-- Medium Dark -->
-    <color name="cyber_bg_surface">#30363D</color>      <!-- Surface -->
+    <!-- Background Colors - Premium Dark Theme -->
+    <color name="cyber_bg_primary">#0A0E14</color>      <!-- Deep Dark -->
+    <color name="cyber_bg_secondary">#141A22</color>    <!-- Card Dark -->
+    <color name="cyber_bg_tertiary">#1E2530</color>     <!-- Elevated Surface -->
+    <color name="cyber_bg_surface">#2A3240</color>      <!-- Input/Button -->
+    <color name="cyber_bg_card">#1A2030</color>         <!-- Card Background -->
     
     <!-- Text Colors -->
-    <color name="cyber_text_primary">#F0F6FC</color>    <!-- Primary White -->
-    <color name="cyber_text_secondary">#8B949E</color>  <!-- Secondary Gray -->
-    <color name="cyber_text_tertiary">#6E7681</color>   <!-- Tertiary Gray -->
-    <color name="cyber_text_disabled">#484F58</color>   <!-- Disabled Gray -->
+    <color name="cyber_text_primary">#FFFFFF</color>    <!-- Pure White -->
+    <color name="cyber_text_secondary">#A0AEC0</color>  <!-- Gray -->
+    <color name="cyber_text_tertiary">#718096</color>   <!-- Muted -->
+    <color name="cyber_text_disabled">#4A5568</color>   <!-- Disabled -->
+    <color name="cyber_text_accent">#00D4AA</color>     <!-- Accent Text -->
     
     <!-- Status Colors -->
-    <color name="cyber_safe">#238636</color>            <!-- Safe Green -->
-    <color name="cyber_suspicious">#D29922</color>      <!-- Suspicious Yellow -->
-    <color name="cyber_phishing">#DA3633</color>        <!-- Phishing Red -->
-    <color name="cyber_scanning">#1F6FEB</color>        <!-- Scanning Blue -->
+    <color name="cyber_safe">#2ED573</color>            <!-- Safe Green -->
+    <color name="cyber_suspicious">#FFA502</color>      <!-- Suspicious Yellow -->
+    <color name="cyber_phishing">#FF4757</color>        <!-- Phishing Red -->
+    <color name="cyber_scanning">#3498DB</color>        <!-- Scanning Blue -->
+    <color name="cyber_unknown">#718096</color>         <!-- Unknown Gray -->
     
-    <!-- Border and Divider Colors -->
-    <color name="cyber_border">#30363D</color>          <!-- Border -->
-    <color name="cyber_divider">#21262D</color>         <!-- Divider -->
-    <color name="cyber_glow">#00FFF033</color>          <!-- Glow Effect -->
+    <!-- Border and Effects -->
+    <color name="cyber_border">#2A3240</color>          <!-- Border -->
+    <color name="cyber_border_accent">#00D4AA</color>   <!-- Accent Border -->
+    <color name="cyber_divider">#1E2530</color>         <!-- Divider -->
+    <color name="cyber_glow">#00D4AA33</color>          <!-- Glow Effect -->
+    <color name="cyber_ripple">#00D4AA20</color>        <!-- Ripple Effect -->
     
     <!-- Button Colors -->
-    <color name="cyber_button_bg">#238636</color>       <!-- Button Background -->
-    <color name="cyber_button_pressed">#2EA043</color>  <!-- Button Pressed -->
-    <color name="cyber_button_disabled">#484F58</color> <!-- Button Disabled -->
+    <color name="cyber_button_bg">#00D4AA</color>       <!-- Primary Button -->
+    <color name="cyber_button_pressed">#00A88A</color>  <!-- Button Pressed -->
+    <color name="cyber_button_disabled">#4A5568</color> <!-- Button Disabled -->
+    <color name="cyber_button_danger">#FF4757</color>   <!-- Danger Button -->
+    <color name="cyber_button_secondary">#2A3240</color><!-- Secondary Button -->
+    
+    <!-- Gradient Colors -->
+    <color name="gradient_start">#00D4AA</color>
+    <color name="gradient_end">#00A88A</color>
+    <color name="gradient_danger_start">#FF4757</color>
+    <color name="gradient_danger_end">#FF6B81</color>
     
     <!-- Material Theme Integration -->
     <color name="colorPrimary">@color/cyber_primary</color>
@@ -51,7 +65,7 @@
     
     <!-- Additional UI Colors -->
     <color name="background_dark">@color/cyber_bg_primary</color>
-    <color name="card_background">@color/cyber_bg_secondary</color>
+    <color name="card_background">@color/cyber_bg_card</color>
     <color name="text_primary">@color/cyber_text_primary</color>
     <color name="text_secondary">@color/cyber_text_secondary</color>
     <color name="primary_cyan">@color/cyber_primary</color>

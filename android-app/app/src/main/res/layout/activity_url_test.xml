@@ -1,179 +1,288 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/background_dark"
-    android:padding="16dp">
+    android:background="@color/cyber_bg_primary"
+    android:fillViewport="true">
 
-    <!-- Header Card -->
-    <androidx.cardview.widget.CardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
-        android:backgroundTint="@color/card_background">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <LinearLayout
+        <!-- Header Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔗 URL Interception Testing"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary_cyan"
-                android:gravity="center"
-                android:layout_marginBottom="8dp" />
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:gravity="center">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Test SecureTap's URL interception and threat detection capabilities"
-                android:textSize="14sp"
-                android:textColor="@color/text_secondary"
-                android:gravity="center" />
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_link"
+                    app:tint="@color/cyber_primary"
+                    android:layout_marginBottom="12dp"/>
 
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="URL Security Scanner"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/cyber_text_primary"
+                    android:gravity="center"
+                    android:layout_marginBottom="8dp" />
 
-    <!-- Custom URL Input -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
-        android:backgroundTint="@color/card_background">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Analyze any URL for phishing threats using on-device AI"
+                    android:textSize="14sp"
+                    android:textColor="@color/cyber_text_secondary"
+                    android:gravity="center" />
 
-        <LinearLayout
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- URL Input Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📝 Custom URL Test"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <EditText
-                android:id="@+id/urlInput"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Enter URL to test (e.g., https://example.com)"
-                android:inputType="textUri"
-                android:background="@color/input_background"
-                android:padding="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter URL to scan"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxStrokeColor="@color/cyber_primary"
+                    app:hintTextColor="@color/cyber_text_secondary"
+                    android:layout_marginBottom="16dp"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
-            <Button
-                android:id="@+id/testCustomButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="🔍 Test Custom URL"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:background="@color/primary_cyan"
-                android:elevation="4dp" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/urlInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textUri"
+                        android:textColor="@color/cyber_text_primary"
+                        android:hint="https://example.com"/>
 
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Predefined Test URLs -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
-        android:backgroundTint="@color/card_background">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/scanButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="🔍 Scan URL"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="@color/cyber_primary"
+                    android:textColor="@color/cyber_bg_primary"/>
 
-        <LinearLayout
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="16dp"
+                    android:visibility="gone"
+                    android:indeterminateTint="@color/cyber_primary"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Result Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/resultCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:visibility="gone">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🧪 Predefined Tests"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="12dp" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <!-- Safe URL Test -->
-            <Button
-                android:id="@+id/testSafeButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginBottom="8dp"
-                android:text="✅ Test Safe URL (Google)"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:background="@color/success_green"
-                android:elevation="4dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
 
-            <!-- Malicious URL Test -->
-            <Button
-                android:id="@+id/testMaliciousButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="⚠️ Test Malicious URL (Phishing)"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:background="@color/danger_red"
-                android:elevation="4dp" />
+                    <ImageView
+                        android:id="@+id/resultIcon"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_shield_check"
+                        android:layout_marginEnd="12dp"/>
 
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                    <TextView
+                        android:id="@+id/resultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Result"
+                        android:textSize="20sp"
+                        android:textStyle="bold"/>
 
-    <!-- Instructions -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
-        android:backgroundTint="@color/card_background">
+                </LinearLayout>
 
-        <LinearLayout
+                <TextView
+                    android:id="@+id/resultRiskLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Risk Level: SAFE"
+                    android:textSize="16sp"
+                    android:textColor="@color/white"
+                    android:layout_marginBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/resultConfidence"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Confidence: 95%"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:alpha="0.9"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:id="@+id/resultFactors"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Risk Factors:"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:alpha="0.85"
+                    android:lineSpacingMultiplier="1.3"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Quick Test Section -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📋 How It Works"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <TextView
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Quick Test"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/cyber_text_primary"
+                    android:layout_marginBottom="16dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/quickTestSafe"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:text="✅ Safe URL"
+                        android:textColor="@color/white"
+                        android:backgroundTint="@color/cyber_safe"/>
+
+                    <Button
+                        android:id="@+id/quickTestPhishing"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="🚨 Phishing"
+                        android:textColor="@color/white"
+                        android:backgroundTint="@color/cyber_phishing"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Info Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/cyber_border"
+            app:strokeWidth="1dp"
+            app:cardBackgroundColor="@color/cyber_bg_card">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="1. Click a test button or enter a custom URL\n2. SecureTap will intercept the link\n3. ML analysis will determine if it's malicious\n4. You'll see a threat warning if dangerous\n5. Choose to block or proceed with caution"
-                android:textSize="14sp"
-                android:textColor="@color/text_secondary"
-                android:lineSpacingMultiplier="1.2" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ℹ️ How It Works"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/cyber_primary"
+                    android:layout_marginBottom="12dp" />
 
-</LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="• 37 security features analyzed per URL\n• On-device ML with 97.7% accuracy\n• Trained on 2.2M+ phishing URLs\n• 100% offline - no data sent anywhere\n• Instant results in under 100ms"
+                    android:textSize="14sp"
+                    android:textColor="@color/cyber_text_secondary"
+                    android:lineSpacingMultiplier="1.4" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

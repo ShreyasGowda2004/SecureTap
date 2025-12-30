@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SecureTap</string>
+    <string name="app_version">v2.0</string>
     <string name="backend_url">http://10.0.2.2:8000/</string>
     
     <!-- Welcome Screen -->
-    <string name="welcome_title">Welcome to SecureTap</string>
-    <string name="welcome_subtitle">Link should be secure before tapping</string>
-    <string name="tagline">Advanced SMS Security Protection</string>
+    <string name="welcome_title">SecureTap v2.0</string>
+    <string name="welcome_subtitle">AI-Powered SMS Security</string>
+    <string name="tagline">Advanced Phishing Protection with 97.7% Accuracy</string>
     <string name="get_started">Initialize Protection</string>
     
     <!-- Status Messages -->

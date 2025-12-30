@@ -22,15 +22,16 @@ data class ThreatLog(
     }
     
     fun getRiskColor(): Int {
-        return when (riskLevel.lowercase()) {
-            "phishing" -> android.graphics.Color.RED
-            "suspicious" -> android.graphics.Color.parseColor("#FF9800")
-            "safe" -> android.graphics.Color.GREEN
+        return when (riskLevel.uppercase()) {
+            "HIGH", "PHISHING" -> android.graphics.Color.RED
+            "MEDIUM", "SUSPICIOUS" -> android.graphics.Color.parseColor("#FF9800")
+            "LOW" -> android.graphics.Color.parseColor("#FFC107")
+            "SAFE" -> android.graphics.Color.GREEN
             else -> android.graphics.Color.GRAY
         }
     }
     
     fun isHighRisk(): Boolean {
-        return riskLevel == "Phishing" || riskLevel == "Suspicious"
+        return riskLevel.uppercase() in listOf("HIGH", "MEDIUM", "PHISHING", "SUSPICIOUS")
     }
 }

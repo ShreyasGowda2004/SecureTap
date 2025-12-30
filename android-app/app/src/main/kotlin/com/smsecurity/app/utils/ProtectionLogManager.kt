@@ -1,13 +1,18 @@
 package com.smsecurity.app.utils
 
 import android.content.Context
+import com.smsecurity.app.data.PersistentLogManager
 import com.smsecurity.app.models.ProtectionLog
 import java.text.SimpleDateFormat
 import java.util.*
 
+/**
+ * Manager for protection activity logs
+ * Uses PersistentLogManager for reliable storage across app restarts
+ */
 class ProtectionLogManager private constructor(private val context: Context) {
     
-    private val protectionLogs = mutableListOf<ProtectionLog>()
+    private val persistentManager = PersistentLogManager.getInstance(context)
     
     companion object {
         @Volatile
@@ -28,29 +33,40 @@ class ProtectionLogManager private constructor(private val context: Context) {
             timestamp = getCurrentTimeString(),
             severity = "INFO"
         )
-        addLog(log)
+        persistentManager.saveProtectionLog(log)
     }
     
     fun logURLAnalyzed(url: String, isBlocked: Boolean, riskLevel: String) {
+        val severity = when {
+            isBlocked -> "HIGH"
+            riskLevel.lowercase() in listOf("medium", "suspicious") -> "WARNING"
+            else -> "INFO"
+        }
+        
         val log = ProtectionLog(
             id = generateId(),
             action = "URL_ANALYZED",
-            details = "Analyzed URL: $url (Risk: $riskLevel)",
+            details = "Analyzed URL: $url (Risk: $riskLevel, Blocked: $isBlocked)",
             timestamp = getCurrentTimeString(),
-            severity = if (isBlocked) "HIGH" else "WARNING"
+            severity = severity
         )
-        addLog(log)
+        persistentManager.saveProtectionLog(log)
+        
+        // Also increment safe URL counter if not blocked
+        if (!isBlocked) {
+            persistentManager.incrementStat("safe_urls")
+        }
     }
     
     fun logThreatBlocked(url: String, threatType: String) {
         val log = ProtectionLog(
             id = generateId(),
             action = "THREAT_BLOCKED",
-            details = "Blocked $threatType: $url",
+            details = "⚠️ Blocked $threatType threat: $url",
             timestamp = getCurrentTimeString(),
             severity = "HIGH"
         )
-        addLog(log)
+        persistentManager.saveProtectionLog(log)
     }
     
     fun logNotificationSent(message: String) {
@@ -61,24 +77,30 @@ class ProtectionLogManager private constructor(private val context: Context) {
             timestamp = getCurrentTimeString(),
             severity = "INFO"
         )
-        addLog(log)
+        persistentManager.saveProtectionLog(log)
     }
     
-    private fun addLog(log: ProtectionLog) {
-        protectionLogs.add(0, log) // Add to beginning for latest first
-        
-        // Keep only last 100 entries
-        if (protectionLogs.size > 100) {
-            protectionLogs.removeAt(protectionLogs.size - 1)
-        }
+    fun logAppEvent(event: String, details: String, severity: String = "INFO") {
+        val log = ProtectionLog(
+            id = generateId(),
+            action = event,
+            details = details,
+            timestamp = getCurrentTimeString(),
+            severity = severity
+        )
+        persistentManager.saveProtectionLog(log)
     }
     
     fun getAllProtectionLogs(): List<ProtectionLog> {
-        return protectionLogs.toList()
+        return persistentManager.getProtectionLogs()
     }
     
     fun getRecentProtectionLogs(limit: Int = 10): List<ProtectionLog> {
-        return protectionLogs.take(limit)
+        return persistentManager.getRecentProtectionLogs(limit)
+    }
+    
+    fun clearLogs() {
+        persistentManager.clearProtectionLogs()
     }
     
     private fun generateId(): String {
